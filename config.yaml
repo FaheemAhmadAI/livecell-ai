@@ -1,0 +1,49 @@
+# LiveCell AI config
+project: livecell-ai
+focus_cell_type: MCF7
+datasets:
+  dsb2018:
+    num_images: 670
+    num_nuclei: 29442
+    split: [536, 67, 67]
+    seed: 42
+  livecell:
+    num_images: 5239
+    num_cells: 1686352
+    num_types: 8
+    mcf7_images: 735
+    mcf7_cells: 353795
+    split: [0.8, 0.1, 0.1]
+    seed: 42
+  ctc_hsc:
+    name: BF-C2DL-HSC
+    frames: 2400
+    split: [0.8, 0.1, 0.1]
+segmentation:
+  image_size: 256
+  in_channels: 1
+  out_channels: 1
+  features: [32, 64, 128, 256]
+  loss: BCE+Dice
+  epochs: 25
+  batch: 8
+  lr: 0.001
+  optimizer: Adam
+tracking:
+  max_distance_px: 20
+  max_gap_frames: 3
+  min_track_length: 5
+  mitosis_max_distance_px: 25
+cell_cycle:
+  classes: [G1, S, G2, M]
+  num_classes: 4
+  crop_size: 64
+  model: efficientnet_b0
+  baseline_model: resnet18
+  epochs: 15
+  batch: 32
+  lr: 0.001
+eval:
+  threshold: 0.5
+  iou_threshold: 0.5
+  min_object_voxels: 10

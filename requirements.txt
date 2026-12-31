@@ -1,0 +1,14 @@
+torch
+torchvision
+numpy
+scipy
+scikit-image
+opencv-python
+matplotlib
+pillow
+tqdm
+streamlit
+pyyaml
+pytest
+cellpose
+huggingface-hub
